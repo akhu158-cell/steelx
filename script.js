@@ -1,8 +1,11 @@
-let cart = JSON.parse(localStorage.getItem("steelx-cart")) || [];
-let activeCategory = "הכל";
+let cart = JSON.parse(localStorage.getItem("steelx-cart-v2")) || [];
+let currentCategory = "all";
+let currentSort = "new";
 
+const featuredProducts = document.getElementById("featuredProducts");
 const productsGrid = document.getElementById("productsGrid");
-const categoryFilters = document.getElementById("categoryFilters");
+const categoryFilter = document.getElementById("categoryFilter");
+const sortFilter = document.getElementById("sortFilter");
 const cartCount = document.getElementById("cartCount");
 const cartDrawer = document.getElementById("cartDrawer");
 const cartItems = document.getElementById("cartItems");
@@ -13,104 +16,47 @@ const modalContent = document.getElementById("modalContent");
 const formatPrice = (price) => `₪${Number(price).toLocaleString("he-IL")}`;
 
 function saveCart() {
-  localStorage.setItem("steelx-cart", JSON.stringify(cart));
+  localStorage.setItem("steelx-cart-v2", JSON.stringify(cart));
   renderCart();
 }
 
-function getCartCount() {
-  return cart.reduce((sum, item) => sum + item.qty, 0);
-}
+function addToCart(id) {
+  const product = products.find(p => p.id === id);
+  const existing = cart.find(p => p.id === id);
 
-function getCartTotal() {
-  return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-}
-
-function renderCategories() {
-  const categories = ["הכל", ...new Set(products.map(product => product.category))];
-
-  categoryFilters.innerHTML = categories.map(category => `
-    <button class="filter-btn ${category === activeCategory ? "active" : ""}" data-category="${category}">
-      ${category}
-    </button>
-  `).join("");
-
-  document.querySelectorAll(".filter-btn").forEach(button => {
-    button.addEventListener("click", () => {
-      activeCategory = button.dataset.category;
-      renderCategories();
-      renderProducts();
-    });
-  });
-}
-
-function renderProducts() {
-  const filtered = activeCategory === "הכל"
-    ? products
-    : products.filter(product => product.category === activeCategory);
-
-  productsGrid.innerHTML = filtered.map(product => `
-    <article class="product-card">
-      <div class="product-img" style="background-image:url('${product.image}')"></div>
-      <div class="product-body">
-        <h3>${product.name}</h3>
-        <p>${product.description}</p>
-        <div class="price-row">
-          <span class="price">${formatPrice(product.price)}</span>
-          <small>${product.category}</small>
-        </div>
-        <div class="card-actions">
-          <button class="btn primary" onclick="addToCart('${product.id}')">הוסף לעגלה</button>
-          <button class="btn ghost" onclick="openProduct('${product.id}')">פרטים</button>
-        </div>
-      </div>
-    </article>
-  `).join("");
-}
-
-function addToCart(productId) {
-  const product = products.find(item => item.id === productId);
-  const existing = cart.find(item => item.id === productId);
-
-  if (existing) {
-    existing.qty += 1;
-  } else {
-    cart.push({ ...product, qty: 1 });
-  }
+  if (existing) existing.qty += 1;
+  else cart.push({ ...product, qty: 1 });
 
   saveCart();
   cartDrawer.classList.add("open");
 }
 
-function changeQty(productId, amount) {
-  const item = cart.find(item => item.id === productId);
+function changeQty(id, delta) {
+  const item = cart.find(p => p.id === id);
   if (!item) return;
 
-  item.qty += amount;
-
-  if (item.qty <= 0) {
-    cart = cart.filter(item => item.id !== productId);
-  }
-
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(p => p.id !== id);
   saveCart();
 }
 
 function renderCart() {
-  cartCount.textContent = getCartCount();
-  cartTotal.textContent = formatPrice(getCartTotal());
+  cartCount.textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+  cartTotal.textContent = formatPrice(cart.reduce((sum, item) => sum + item.qty * item.price, 0));
 
   if (!cart.length) {
-    cartItems.innerHTML = `<p class="empty">העגלה ריקה כרגע.</p>`;
+    cartItems.innerHTML = '<p class="empty">העגלה ריקה.</p>';
     return;
   }
 
   cartItems.innerHTML = cart.map(item => `
     <div class="cart-item">
-      <div class="cart-item-img" style="background-image:url('${item.image}')"></div>
+      <div class="cart-img" style="background-image:url('${item.image}')"></div>
       <div>
         <h4>${item.name}</h4>
         <small>${formatPrice(item.price)} × ${item.qty}</small>
       </div>
-      <div class="qty-actions">
+      <div class="qty">
         <button onclick="changeQty('${item.id}', -1)">−</button>
         <span>${item.qty}</span>
         <button onclick="changeQty('${item.id}', 1)">+</button>
@@ -119,31 +65,55 @@ function renderCart() {
   `).join("");
 }
 
-function openProduct(productId) {
-  const product = products.find(item => item.id === productId);
-  if (!product) return;
-
-  modalContent.innerHTML = `
-    <div class="modal-image" style="background-image:url('${product.image}')"></div>
-    <div class="modal-body">
-      <p class="kicker">${product.category}</p>
-      <h2>${product.name}</h2>
-      <p>${product.description}</p>
-      <div class="price-row">
-        <span class="price">${formatPrice(product.price)}</span>
+function card(product) {
+  return `
+    <article class="product-card ${product.isNew ? "new" : ""}">
+      <div class="product-image" style="background-image:url('${product.image}')"></div>
+      <div class="product-body">
+        <h3>${product.name}</h3>
+        <p>${product.description}</p>
+        <div class="product-bottom">
+          <div>
+            <button onclick="addToCart('${product.id}')" title="הוסף לעגלה">🛒</button>
+            <small>פרטים</small>
+          </div>
+          <strong class="price">${formatPrice(product.price)}</strong>
+        </div>
       </div>
-      <div class="card-actions">
-        <button class="btn primary" onclick="addToCart('${product.id}'); closeProductModal();">הוסף לעגלה</button>
-        ${product.paymentLink ? `<a class="btn ghost" target="_blank" rel="noopener" href="${product.paymentLink}">לתשלום</a>` : ""}
-      </div>
-    </div>
+    </article>
   `;
-
-  productModal.classList.add("open");
 }
 
-function closeProductModal() {
-  productModal.classList.remove("open");
+function renderFeatured() {
+  featuredProducts.innerHTML = products.slice(0, 4).map(card).join("");
+}
+
+function renderCategories() {
+  const categories = [...new Set(products.map(p => p.category))];
+  categoryFilter.innerHTML = `<option value="all">כל הקטגוריות</option>` + 
+    categories.map(cat => `<option value="${cat}">${cat}</option>`).join("");
+}
+
+function getFilteredProducts() {
+  let list = [...products];
+
+  if (currentCategory !== "all") {
+    list = list.filter(p => p.category === currentCategory);
+  }
+
+  if (currentSort === "price-low") {
+    list.sort((a, b) => a.price - b.price);
+  } else if (currentSort === "price-high") {
+    list.sort((a, b) => b.price - a.price);
+  } else {
+    list.sort((a, b) => Number(b.isNew) - Number(a.isNew));
+  }
+
+  return list;
+}
+
+function renderProducts() {
+  productsGrid.innerHTML = getFilteredProducts().map(card).join("");
 }
 
 function whatsappUrl(message) {
@@ -156,8 +126,10 @@ function checkoutWhatsapp() {
     return;
   }
 
-  const lines = cart.map(item => `• ${item.name} - כמות: ${item.qty} - ${formatPrice(item.price * item.qty)}`);
-  const message = `שלום, אני רוצה להזמין מ-Steel-X:%0A%0A${lines.join("%0A")}%0A%0Aסה״כ: ${formatPrice(getCartTotal())}`;
+  const lines = cart.map(item => `• ${item.name} - כמות ${item.qty} - ${formatPrice(item.qty * item.price)}`).join("\n");
+  const total = cart.reduce((sum, item) => sum + item.qty * item.price, 0);
+  const message = `שלום, אני רוצה להזמין מ-STEEL-X:\n\n${lines}\n\nסה״כ: ${formatPrice(total)}`;
+
   window.open(whatsappUrl(message), "_blank");
 }
 
@@ -170,19 +142,25 @@ function setupEvents() {
     saveCart();
   });
 
-  document.getElementById("closeModal").addEventListener("click", closeProductModal);
-  productModal.addEventListener("click", (event) => {
-    if (event.target === productModal) closeProductModal();
-  });
-
-  document.getElementById("menuToggle").addEventListener("click", () => {
+  document.getElementById("mobileMenu").addEventListener("click", () => {
     document.getElementById("navLinks").classList.toggle("open");
   });
 
-  document.getElementById("whatsappMain").href = whatsappUrl("שלום, אני רוצה לשאול לגבי מוצרי Steel-X");
+  categoryFilter.addEventListener("change", (event) => {
+    currentCategory = event.target.value;
+    renderProducts();
+  });
+
+  sortFilter.addEventListener("change", (event) => {
+    currentSort = event.target.value;
+    renderProducts();
+  });
+
+  document.getElementById("mainWhatsapp").href = whatsappUrl("שלום, אני רוצה לשאול לגבי מוצרי STEEL-X");
 }
 
 renderCategories();
+renderFeatured();
 renderProducts();
 renderCart();
 setupEvents();

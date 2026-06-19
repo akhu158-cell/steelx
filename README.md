@@ -1,34 +1,23 @@
-# Steel-X static ecommerce website
+# STEEL-X Dark Red Static Website
 
-אתר איקומרס סטטי ל-GitHub Pages.
+אתר סטטי בסגנון כהה/אדום, דומה יותר לרפרנס ששלחת:
+- Hero גדול
+- ניווט עליון
+- מוצרים בגריד
+- איזור אודות
+- ביקורות
+- עגלה
+- הזמנה בוואטסאפ
+- עובד ישירות ב-GitHub Pages
 
-## קבצים
+## עריכת מספר וואטסאפ
+פתח `products.js` ושנה:
 
-- `index.html` - מבנה האתר
-- `style.css` - עיצוב
-- `script.js` - עגלה, מוצרים, מודאל ווואטסאפ
-- `products.js` - רשימת מוצרים ומספר וואטסאפ
+```js
+const WHATSAPP_NUMBER = "972500000000";
+```
 
-## איך לערוך מוצרים
+למספר שלך בפורמט בינלאומי.
 
-פתח את `products.js` ושנה:
-- שם מוצר
-- מחיר
-- תיאור
-- תמונה
-- קישור תשלום
-
-## איך להפעיל GitHub Pages
-
-1. העלה את הקבצים לריפו שלך
-2. GitHub → Settings
-3. Pages
-4. Source: Deploy from a branch
-5. Branch: main
-6. Folder: /root
-7. Save
-
-## חשוב
-
-החלף את `WHATSAPP_NUMBER` בקובץ `products.js` למספר שלך בפורמט בינלאומי:
-לדוגמה: `972501234567`
+## עריכת מוצרים
+אותו קובץ `products.js`, שנה שם/מחיר/תיאור/תמונה/קישור תשלום.

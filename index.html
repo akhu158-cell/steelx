@@ -3,201 +3,186 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Steel-X | סכינים ופלדה בהתאמה אישית</title>
-  <meta name="description" content="Steel-X - אתר איקומרס סטטי לסכינים ומוצרי פלדה בהתאמה אישית." />
+  <title>STEEL-X | סכינים ללחימה, טקטי וספורט קרבי</title>
+  <meta name="description" content="STEEL-X - סכינים בעבודת יד, טקטי, מחושל, מדויק וקרבי." />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="topbar">
+  <header class="nav-wrap">
     <nav class="nav">
-      <a class="brand" href="#home">
-        <span class="brand-mark">X</span>
-        <span>Steel-X</span>
-      </a>
+      <a class="logo" href="#home">STEEL<span>-X</span><i></i></a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="פתח תפריט">☰</button>
+      <button class="mobile-menu" id="mobileMenu" aria-label="פתח תפריט">☰</button>
 
       <div class="nav-links" id="navLinks">
-        <a href="#products">מוצרים</a>
-        <a href="#projects">פרויקטים</a>
+        <a class="active" href="#home">בית</a>
+        <a href="#products">סכינים</a>
+        <a href="#about">אודות</a>
         <a href="#services">שירותים</a>
-        <a href="#about">עלינו</a>
         <a href="#contact">צור קשר</a>
       </div>
 
-      <button class="cart-btn" id="openCartBtn">
-        עגלה <span id="cartCount">0</span>
-      </button>
+      <div class="nav-actions">
+        <button id="openCartBtn" class="cart-mini" aria-label="פתח עגלה">
+          🛒 <span id="cartCount">0</span>
+        </button>
+        <a class="nav-store" href="#products">לחנות</a>
+      </div>
     </nav>
   </header>
 
   <main>
     <section class="hero" id="home">
-      <div class="hero-overlay"></div>
+      <div class="hero-bg"></div>
       <div class="hero-content">
-        <p class="kicker">Premium steel craft · Custom fabrication · Built to last</p>
-        <h1>סכיני פלדה בעבודת יד עם נוכחות תעשייתית יוקרתית.</h1>
+        <div class="red-label"><span></span> דוגמה ללחימה · טקטי · ספורט קרבי</div>
+        <h1>מחושל<br><em>למען</em><br>הקרב.</h1>
         <p>
-          אתר תדמית + מכירה ל־Steel-X: מוצרים, פרויקטים, שירותים, עגלה והזמנה מהירה דרך וואטסאפ או קישור תשלום.
+          סכיני לחימה פרימיום שתוכננו עבור לוחמים מובחרים. להבים שעוצבו בדיוק כירורגי — לביצוע כשזה חשוב ביותר.
         </p>
-        <div class="hero-actions">
-          <a class="btn primary" href="#products">צפה במוצרים</a>
-          <a class="btn ghost" href="#projects">ראה פרויקטים</a>
+        <div class="hero-buttons">
+          <a class="btn white" href="#products">לחנות הסכינים <b>←</b></a>
+          <a class="btn outline" href="#about">הסיפור שלנו</a>
         </div>
-      </div>
-
-      <div class="hero-panel">
-        <div class="steel-card">
-          <span>Forged</span>
-          <strong>Steel-X</strong>
-          <small>Precision / Durability / Design</small>
+        <div class="hero-stats">
+          <div><strong>100%</strong><small>פל טאנג</small></div>
+          <div><strong>+10K</strong><small>יחידות נמכרו</small></div>
+          <div><strong>+50</strong><small>דגמי להבים</small></div>
         </div>
+        <a href="#featured" class="scroll-down">גלול<br>⌄</a>
       </div>
     </section>
 
-    <section class="stats-strip">
-      <div>
-        <strong>01</strong>
-        <span>עבודת יד מוקפדת</span>
+    <section class="featured" id="featured">
+      <div class="product-row" id="featuredProducts"></div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-copy">
+        <div class="red-label"><span></span> אודות STEEL-X</div>
+        <h2>נבנה<br>עבור הקצה.</h2>
+        <p>
+          STEEL-X הוקמה על ידי ותיקי קרב שיודעים איך סכין לחימה אמיתית צריכה להרגיש.
+          כל להב מתוכנן אצלנו, עובר טיפול חום לקשיות HRC 60+, ונבדק בתנאים קיצוניים לפני שהוא מגיע לשטח.
+        </p>
+        <p>
+          מיחידות מובחרות ועד אספנים רציניים — אנחנו בונים סכינים שלא מתפשרות.
+        </p>
+        <a href="#contact" class="text-link">קראו את הסיפור שלנו ←</a>
       </div>
-      <div>
-        <strong>02</strong>
-        <span>עיצוב תעשייתי נקי</span>
-      </div>
-      <div>
-        <strong>03</strong>
-        <span>הזמנה מהירה</span>
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1593618998160-e34014e67546?auto=format&fit=crop&w=1200&q=80" alt="Steel knives" />
       </div>
     </section>
 
-    <section class="section products-section" id="products">
-      <div class="section-head">
-        <p class="kicker">Products</p>
-        <h2>מוצרים נבחרים</h2>
-        <p>החלף את התמונות, המחירים וקישורי התשלום בקובץ products.js.</p>
+    <section class="shop-section" id="products">
+      <div class="shop-head">
+        <div>
+          <div class="red-label"><span></span> ארסנל</div>
+          <h2>הסכינים שלנו</h2>
+          <p>דוגמה לחנות בסגנון כהה, קרבי וחד. כאן תחליף מוצרים, תמונות ומחירים.</p>
+        </div>
+        <div class="filters">
+          <select id="categoryFilter" aria-label="סינון קטגוריה">
+            <option value="all">כל הקטגוריות</option>
+          </select>
+          <select id="sortFilter" aria-label="מיון">
+            <option value="new">חדשים</option>
+            <option value="price-low">מחיר נמוך לגבוה</option>
+            <option value="price-high">מחיר גבוה לנמוך</option>
+          </select>
+        </div>
       </div>
-
-      <div class="filters" id="categoryFilters"></div>
       <div class="products-grid" id="productsGrid"></div>
     </section>
 
-    <section class="section projects" id="projects">
-      <div class="section-head">
-        <p class="kicker">Projects</p>
-        <h2>פרויקטים והתאמות אישיות</h2>
+    <section class="services-section" id="services">
+      <div class="section-title">
+        <div class="red-label"><span></span> שירותים</div>
+        <h2>מה אנחנו מציעים</h2>
       </div>
-
-      <div class="project-grid">
+      <div class="services-grid">
         <article>
-          <div class="project-image image-one"></div>
-          <h3>סדרת שף בהתאמה אישית</h3>
-          <p>בחירת גימור, ידית ואורך להב לפי צורך.</p>
+          <strong>01</strong>
+          <h3>מכירת סכינים</h3>
+          <p>קטלוג מוצרים עם עגלה, כמות, מחיר והזמנה ישירה בוואטסאפ.</p>
         </article>
         <article>
-          <div class="project-image image-two"></div>
-          <h3>מוצרי פלדה לתצוגה</h3>
-          <p>מוצרים עם נראות תעשייתית חזקה לצילום, מתנה או שימוש.</p>
-        </article>
-        <article>
-          <div class="project-image image-three"></div>
-          <h3>סטים ומתנות</h3>
-          <p>מארזים מוכנים להזמנה עם אפשרות להקדשה.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section services" id="services">
-      <div class="section-head">
-        <p class="kicker">Services</p>
-        <h2>שירותים</h2>
-      </div>
-
-      <div class="service-list">
-        <div>
-          <span>01</span>
-          <h3>ייצור סכינים</h3>
-          <p>ייצור מוצרים לפי קולקציה קיימת או בקשה אישית.</p>
-        </div>
-        <div>
-          <span>02</span>
+          <strong>02</strong>
           <h3>התאמה אישית</h3>
-          <p>התייעצות לגבי עיצוב, שימוש, גודל וגימור.</p>
+          <p>אפשרות לדבר איתך לפני הזמנה על שימוש, גודל, ידית וגימור.</p>
+        </article>
+        <article>
+          <strong>03</strong>
+          <h3>קישורי תשלום</h3>
+          <p>לכל מוצר אפשר להוסיף paymentLink בקובץ products.js.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="reviews-section">
+      <div class="section-title">
+        <div class="red-label"><span></span> ביקורות לקוחות</div>
+        <h2>מה הלקוחות אומרים</h2>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>״חד ואיכותי״</p>
+        <strong>שמי</strong>
+        <small>ספורט</small>
+      </div>
+
+      <form class="review-form">
+        <h3>שתפו את החוויה שלכם</h3>
+        <div class="big-stars">☆ ☆ ☆ ☆ ☆</div>
+        <div class="form-row">
+          <label>שם מלא *<input placeholder="השם שלך" /></label>
+          <label>מוצר שנרכש<input placeholder="שם המוצר" /></label>
         </div>
-        <div>
-          <span>03</span>
-          <h3>הזמנות ומתנות</h3>
-          <p>מארזים, הקדשות ואפשרות לאיסוף או משלוח.</p>
-        </div>
-      </div>
+        <label>החוויה שלך *<textarea placeholder="ספרו לנו על החוויה שלכם עם המוצר..."></textarea></label>
+        <button class="btn white" type="button">שלח ביקורת</button>
+      </form>
     </section>
 
-    <section class="section about" id="about">
+    <section class="contact-section" id="contact">
       <div>
-        <p class="kicker">About</p>
-        <h2>Steel-X נבנה סביב שלושה דברים: דיוק, עמידות ואופי.</h2>
-      </div>
-      <p>
-        זה אתר סטטי פשוט שמוכן ל־GitHub Pages, אבל מרגיש כמו אתר מותג:
-        היררכיה ברורה, אזור מוצרים, פרויקטים, שירותים, עגלת קניות והזמנה ישירה.
-      </p>
-    </section>
-
-    <section class="section faq">
-      <div class="section-head">
-        <p class="kicker">FAQ</p>
-        <h2>שאלות נפוצות</h2>
-      </div>
-
-      <details>
-        <summary>איך מתבצעת ההזמנה?</summary>
-        <p>מוסיפים מוצרים לעגלה ולוחצים “הזמנה בוואטסאפ”. ההודעה נפתחת אוטומטית עם פירוט ההזמנה.</p>
-      </details>
-      <details>
-        <summary>אפשר להוסיף סליקה?</summary>
-        <p>כן. לכל מוצר יש שדה paymentLink בקובץ products.js. אפשר לשים שם לינק תשלום חיצוני.</p>
-      </details>
-      <details>
-        <summary>האתר דורש שרת?</summary>
-        <p>לא. זה אתר HTML/CSS/JS סטטי שעובד ישירות ב־GitHub Pages.</p>
-      </details>
-    </section>
-
-    <section class="section contact" id="contact">
-      <div>
-        <p class="kicker">Contact</p>
-        <h2>רוצה להזמין או לשאול שאלה?</h2>
+        <div class="red-label"><span></span> צור קשר</div>
+        <h2>רוצה להזמין?</h2>
         <p>לחץ על הכפתור ושלח הודעה ישירה בוואטסאפ.</p>
       </div>
-      <a class="btn primary" id="whatsappMain" target="_blank" rel="noopener">שלח הודעה</a>
+      <a id="mainWhatsapp" class="btn white" target="_blank" rel="noopener">שליחת הודעה</a>
     </section>
   </main>
 
-  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
-    <div class="cart-header">
+  <aside class="cart" id="cartDrawer">
+    <div class="cart-head">
       <h2>העגלה שלך</h2>
-      <button id="closeCartBtn" aria-label="סגור עגלה">×</button>
+      <button id="closeCartBtn">×</button>
     </div>
-    <div id="cartItems" class="cart-items"></div>
-    <div class="cart-footer">
-      <div class="cart-total">
-        <span>סה״כ</span>
-        <strong id="cartTotal">₪0</strong>
-      </div>
-      <button class="btn primary full" id="checkoutWhatsapp">הזמנה בוואטסאפ</button>
-      <button class="btn ghost full" id="clearCart">נקה עגלה</button>
+    <div class="cart-body" id="cartItems"></div>
+    <div class="cart-foot">
+      <div class="total"><span>סה״כ</span><strong id="cartTotal">₪0</strong></div>
+      <button id="checkoutWhatsapp" class="btn white full">המשך להזמנה</button>
+      <button id="clearCart" class="btn outline full">נקה עגלה</button>
     </div>
   </aside>
 
-  <div class="modal" id="productModal" aria-hidden="true">
+  <div class="modal" id="productModal">
     <div class="modal-card">
-      <button class="modal-close" id="closeModal">×</button>
+      <button id="closeModal" class="modal-close">×</button>
       <div id="modalContent"></div>
     </div>
   </div>
 
   <footer class="footer">
-    <strong>Steel-X</strong>
-    <span>© כל הזכויות שמורות</span>
+    <div class="footer-logo">STEEL<span>-X</span><i></i></div>
+    <p>סכיני לחימה בתצורה צבאית שנבנו ללוחמים מובחרים.</p>
+    <div>
+      <a href="#home">בית</a>
+      <a href="#products">סכינים</a>
+      <a href="#services">שירותים</a>
+      <a href="#contact">צור קשר</a>
+    </div>
   </footer>
 
   <script src="products.js"></script>
