@@ -1,84 +1,12 @@
 const WHATSAPP_NUMBER = "972500000000"; // החלף למספר שלך בפורמט 972501234567
 
 const products = [
-  {
-    id: "karambit",
-    name: "Karambit Close-Quarters",
-    category: "טקטי",
-    price: 259,
-    isNew: true,
-    art: "karambit",
-    description: "The curved karambit blade is a force multiplier in close-quarters situations. Finger ring retention.",
-    paymentLink: ""
-  },
-  {
-    id: "tanto",
-    name: "Tanto Tactical Folder",
-    category: "טקטי",
-    price: 199,
-    isNew: false,
-    art: "tanto",
-    description: "Tanto blade geometry engineered for penetration and piercing. Assisted-open mechanism deploys fast.",
-    paymentLink: ""
-  },
-  {
-    id: "bowie",
-    name: "Ranger Bowie Combat Knife",
-    category: "לחימה",
-    price: 289,
-    isNew: false,
-    art: "bowie",
-    description: "Classic bowie silhouette reimagined for modern combat. Black oxide coated blade resists glare.",
-    paymentLink: ""
-  },
-  {
-    id: "specops",
-    name: "Spec-Ops Combat Fixed Blade",
-    category: "לחימה",
-    price: 349,
-    isNew: true,
-    art: "specops",
-    description: "The ultimate combat fixed blade — full tang drop-point design built for field operations.",
-    paymentLink: ""
-  },
-  {
-    id: "collector",
-    name: "Collector's Combat Set",
-    category: "אספנות",
-    price: 699,
-    isNew: true,
-    art: "set",
-    description: "Three-piece combat knife set — fixed blade, folding, and boot knife — presented in a custom case.",
-    paymentLink: ""
-  },
-  {
-    id: "boot",
-    name: "Boot Knife – Covert Carry",
-    category: "קטנות",
-    price: 179,
-    isNew: false,
-    art: "boot",
-    description: "Ultra-slim profile built for concealed boot carry. Double-edged secondary bevel.",
-    paymentLink: ""
-  },
-  {
-    id: "dagger",
-    name: "Military Dagger Elite",
-    category: "לחימה",
-    price: 319,
-    isNew: false,
-    art: "dagger",
-    description: "Double-edged dagger profile inspired by military stiletto designs, modernized with current materials.",
-    paymentLink: ""
-  },
-  {
-    id: "survival",
-    name: "Bushcraft Survival Blade",
-    category: "שטח",
-    price: 229,
-    isNew: false,
-    art: "survival",
-    description: "Built for survival situations — full tang with ferro rod striker spine and balanced blade.",
-    paymentLink: ""
-  }
+  {id:"karambit",name:"Karambit Close-Quarters",category:"טקטי",price:259,isNew:true,art:"karambit",description:"The curved karambit blade is a force multiplier in close-quarters situations. Finger ring retention.",specs:{blade:"inches 3.2",steel:"D2 Tool Steel",handle:"Black G10"},paymentLink:""},
+  {id:"tanto",name:"Tanto Tactical Folder",category:"טקטי",price:199,isNew:true,art:"tanto",description:"Tanto blade geometry engineered for penetration and piercing. Assisted-open mechanism deploys in under 0.3 seconds. EDC combat ready.",specs:{blade:"inches 3.7",steel:"D2 Tool Steel",handle:"Black Aluminum"},paymentLink:""},
+  {id:"bowie",name:"Ranger Bowie Combat Knife",category:"לחימה",price:289,isNew:false,art:"bowie",description:"Classic bowie silhouette reimagined for modern combat. Black oxide coated blade resists glare.",specs:{blade:"inches 5.8",steel:"1095 Carbon Steel",handle:"Rubber Grip"},paymentLink:""},
+  {id:"specops",name:"Spec-Ops Combat Fixed Blade",category:"לחימה",price:349,isNew:true,art:"specops",description:"The ultimate combat fixed blade — full tang drop-point design built for field operations.",specs:{blade:"inches 5.2",steel:"440C Stainless",handle:"Textured Polymer"},paymentLink:""},
+  {id:"collector",name:"Collector's Combat Set",category:"אספנות",price:699,isNew:true,art:"set",description:"Three-piece combat knife set — fixed blade, folding, and boot knife — presented in a custom case.",specs:{blade:"Mixed set",steel:"D2 / 440C",handle:"Black Composite"},paymentLink:""},
+  {id:"boot",name:"Boot Knife – Covert Carry",category:"קטנות",price:179,isNew:false,art:"boot",description:"Ultra-slim profile built for concealed boot carry. Double-edged secondary bevel.",specs:{blade:"inches 3.9",steel:"Stainless Steel",handle:"Slim Polymer"},paymentLink:""},
+  {id:"dagger",name:"Military Dagger Elite",category:"לחימה",price:319,isNew:false,art:"dagger",description:"Double-edged dagger profile inspired by military stiletto designs, modernized with current materials.",specs:{blade:"inches 4.8",steel:"D2 Tool Steel",handle:"Black Micarta"},paymentLink:""},
+  {id:"survival",name:"Bushcraft Survival Blade",category:"שטח",price:229,isNew:false,art:"survival",description:"Built for survival situations — full tang with ferro rod striker spine and balanced blade.",specs:{blade:"inches 4.4",steel:"High Carbon Steel",handle:"Wood Grip"},paymentLink:""}
 ];
