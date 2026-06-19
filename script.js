@@ -1,30 +1,78 @@
-let cart = JSON.parse(localStorage.getItem("steelx-cart-v2")) || [];
-let currentCategory = "all";
-let currentSort = "new";
+let cart = JSON.parse(localStorage.getItem("steelx-cart-v3")) || [];
+let sortMode = "new";
+let category = "all";
 
-const featuredProducts = document.getElementById("featuredProducts");
+const featuredGrid = document.getElementById("featuredGrid");
 const productsGrid = document.getElementById("productsGrid");
-const categoryFilter = document.getElementById("categoryFilter");
-const sortFilter = document.getElementById("sortFilter");
-const cartCount = document.getElementById("cartCount");
 const cartDrawer = document.getElementById("cartDrawer");
 const cartItems = document.getElementById("cartItems");
+const cartCount = document.getElementById("cartCount");
 const cartTotal = document.getElementById("cartTotal");
-const productModal = document.getElementById("productModal");
-const modalContent = document.getElementById("modalContent");
+const categorySelect = document.getElementById("categorySelect");
+const sortSelect = document.getElementById("sortSelect");
 
-const formatPrice = (price) => `₪${Number(price).toLocaleString("he-IL")}`;
+const formatPrice = price => `₪${Number(price).toLocaleString("he-IL")}`;
 
 function saveCart() {
-  localStorage.setItem("steelx-cart-v2", JSON.stringify(cart));
+  localStorage.setItem("steelx-cart-v3", JSON.stringify(cart));
   renderCart();
+}
+
+function productCard(product) {
+  return `
+    <article class="product-card ${product.isNew ? "is-new" : ""}">
+      <div class="product-art ${product.art || ""}"></div>
+      <div class="product-body">
+        <h3>${product.name}</h3>
+        <p>${product.description}</p>
+        <div class="product-bottom">
+          <div class="product-actions">
+            <button class="add-btn" onclick="addToCart('${product.id}')" aria-label="הוסף לעגלה">🛒</button>
+            <small>פרטים</small>
+          </div>
+          <strong class="price">${formatPrice(product.price)}</strong>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function renderFeatured() {
+  featuredGrid.innerHTML = products.slice(0, 4).map(productCard).join("");
+}
+
+function renderCategories() {
+  const cats = [...new Set(products.map(p => p.category))];
+  categorySelect.innerHTML = `<option value="all">כל הקטגוריות</option>` + cats.map(c => `<option value="${c}">${c}</option>`).join("");
+}
+
+function getProducts() {
+  let list = [...products];
+
+  if (category !== "all") {
+    list = list.filter(p => p.category === category);
+  }
+
+  if (sortMode === "low") {
+    list.sort((a, b) => a.price - b.price);
+  } else if (sortMode === "high") {
+    list.sort((a, b) => b.price - a.price);
+  } else {
+    list.sort((a, b) => Number(b.isNew) - Number(a.isNew));
+  }
+
+  return list;
+}
+
+function renderProducts() {
+  productsGrid.innerHTML = getProducts().map(productCard).join("");
 }
 
 function addToCart(id) {
   const product = products.find(p => p.id === id);
-  const existing = cart.find(p => p.id === id);
+  const item = cart.find(p => p.id === id);
 
-  if (existing) existing.qty += 1;
+  if (item) item.qty += 1;
   else cart.push({ ...product, qty: 1 });
 
   saveCart();
@@ -37,21 +85,25 @@ function changeQty(id, delta) {
 
   item.qty += delta;
   if (item.qty <= 0) cart = cart.filter(p => p.id !== id);
+
   saveCart();
 }
 
 function renderCart() {
-  cartCount.textContent = cart.reduce((sum, item) => sum + item.qty, 0);
-  cartTotal.textContent = formatPrice(cart.reduce((sum, item) => sum + item.qty * item.price, 0));
+  const count = cart.reduce((sum, item) => sum + item.qty, 0);
+  const total = cart.reduce((sum, item) => sum + item.qty * item.price, 0);
+
+  cartCount.textContent = count;
+  cartTotal.textContent = formatPrice(total);
 
   if (!cart.length) {
-    cartItems.innerHTML = '<p class="empty">העגלה ריקה.</p>';
+    cartItems.innerHTML = `<p class="empty">העגלה ריקה.</p>`;
     return;
   }
 
   cartItems.innerHTML = cart.map(item => `
     <div class="cart-item">
-      <div class="cart-img" style="background-image:url('${item.image}')"></div>
+      <div class="cart-thumb"></div>
       <div>
         <h4>${item.name}</h4>
         <small>${formatPrice(item.price)} × ${item.qty}</small>
@@ -65,57 +117,6 @@ function renderCart() {
   `).join("");
 }
 
-function card(product) {
-  return `
-    <article class="product-card ${product.isNew ? "new" : ""}">
-      <div class="product-image" style="background-image:url('${product.image}')"></div>
-      <div class="product-body">
-        <h3>${product.name}</h3>
-        <p>${product.description}</p>
-        <div class="product-bottom">
-          <div>
-            <button onclick="addToCart('${product.id}')" title="הוסף לעגלה">🛒</button>
-            <small>פרטים</small>
-          </div>
-          <strong class="price">${formatPrice(product.price)}</strong>
-        </div>
-      </div>
-    </article>
-  `;
-}
-
-function renderFeatured() {
-  featuredProducts.innerHTML = products.slice(0, 4).map(card).join("");
-}
-
-function renderCategories() {
-  const categories = [...new Set(products.map(p => p.category))];
-  categoryFilter.innerHTML = `<option value="all">כל הקטגוריות</option>` + 
-    categories.map(cat => `<option value="${cat}">${cat}</option>`).join("");
-}
-
-function getFilteredProducts() {
-  let list = [...products];
-
-  if (currentCategory !== "all") {
-    list = list.filter(p => p.category === currentCategory);
-  }
-
-  if (currentSort === "price-low") {
-    list.sort((a, b) => a.price - b.price);
-  } else if (currentSort === "price-high") {
-    list.sort((a, b) => b.price - a.price);
-  } else {
-    list.sort((a, b) => Number(b.isNew) - Number(a.isNew));
-  }
-
-  return list;
-}
-
-function renderProducts() {
-  productsGrid.innerHTML = getFilteredProducts().map(card).join("");
-}
-
 function whatsappUrl(message) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
@@ -126,41 +127,32 @@ function checkoutWhatsapp() {
     return;
   }
 
-  const lines = cart.map(item => `• ${item.name} - כמות ${item.qty} - ${formatPrice(item.qty * item.price)}`).join("\n");
+  const lines = cart.map(item => `• ${item.name} - כמות ${item.qty} - ${formatPrice(item.price * item.qty)}`).join("\n");
   const total = cart.reduce((sum, item) => sum + item.qty * item.price, 0);
   const message = `שלום, אני רוצה להזמין מ-STEEL-X:\n\n${lines}\n\nסה״כ: ${formatPrice(total)}`;
 
   window.open(whatsappUrl(message), "_blank");
 }
 
-function setupEvents() {
-  document.getElementById("openCartBtn").addEventListener("click", () => cartDrawer.classList.add("open"));
-  document.getElementById("closeCartBtn").addEventListener("click", () => cartDrawer.classList.remove("open"));
-  document.getElementById("checkoutWhatsapp").addEventListener("click", checkoutWhatsapp);
-  document.getElementById("clearCart").addEventListener("click", () => {
-    cart = [];
-    saveCart();
-  });
+document.getElementById("openCartBtn").addEventListener("click", () => cartDrawer.classList.add("open"));
+document.getElementById("closeCartBtn").addEventListener("click", () => cartDrawer.classList.remove("open"));
+document.getElementById("clearCart").addEventListener("click", () => { cart = []; saveCart(); });
+document.getElementById("checkoutWhatsapp").addEventListener("click", checkoutWhatsapp);
+document.getElementById("hamburger").addEventListener("click", () => document.getElementById("menu").classList.toggle("open"));
 
-  document.getElementById("mobileMenu").addEventListener("click", () => {
-    document.getElementById("navLinks").classList.toggle("open");
-  });
+categorySelect.addEventListener("change", e => {
+  category = e.target.value;
+  renderProducts();
+});
 
-  categoryFilter.addEventListener("change", (event) => {
-    currentCategory = event.target.value;
-    renderProducts();
-  });
+sortSelect.addEventListener("change", e => {
+  sortMode = e.target.value;
+  renderProducts();
+});
 
-  sortFilter.addEventListener("change", (event) => {
-    currentSort = event.target.value;
-    renderProducts();
-  });
-
-  document.getElementById("mainWhatsapp").href = whatsappUrl("שלום, אני רוצה לשאול לגבי מוצרי STEEL-X");
-}
+document.getElementById("mainWhatsapp").href = whatsappUrl("שלום, אני רוצה לשאול לגבי מוצרי STEEL-X");
 
 renderCategories();
 renderFeatured();
 renderProducts();
 renderCart();
-setupEvents();
